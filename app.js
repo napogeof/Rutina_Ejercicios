@@ -490,8 +490,8 @@ function renderHome() {
   app.innerHTML = `
     <section class="home-screen">
       <div class="hero">
-        <div class="eyebrow">Guía de autocuidado de Klgo. Sebastián Dittus Schleef</div>
-        <h1>¡Es hora de moverse!</h1>
+        <div class="eyebrow">Klgo. Sebastián Dittus Schleef</div>
+        <h1>Guía de autocuidado</h1>
         <p>Realiza tus ejercicios de kinesiología de forma guiada, paso a paso y sin distracciones.</p>
       </div>
       <div class="routine-grid">
