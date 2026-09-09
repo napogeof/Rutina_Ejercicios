@@ -357,6 +357,27 @@ const state = {
   timerInterval: null,
 };
 
+let wakeLock = null;
+
+async function requestWakeLock() {
+  try {
+    if ('wakeLock' in navigator) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      console.log('Wake Lock is active');
+    }
+  } catch (err) {
+    console.error(`Wake Lock error: ${err.name}, ${err.message}`);
+  }
+}
+
+function releaseWakeLock() {
+  if (wakeLock !== null) {
+    wakeLock.release().then(() => {
+      wakeLock = null;
+      console.log('Wake Lock was released');
+    });
+  }
+}
 
 function getRoutine() {
   return routines.find((routine) => routine.id === state.routineId) || null;
@@ -375,6 +396,7 @@ function formatSeconds(totalSeconds) {
 
 function startRoutine(routineId) {
   stopTimer();
+  requestWakeLock();
   state.screen = "exercise";
   state.routineId = routineId;
   state.exerciseIndex = 0;
@@ -386,6 +408,7 @@ function startRoutine(routineId) {
 function goBack() {
   if (state.exerciseIndex === 0) {
     stopTimer();
+    releaseWakeLock();
     state.screen = "home";
     state.routineId = null;
     render();
@@ -408,6 +431,7 @@ function completeExercise() {
   stopTimer();
 
   if (state.exerciseIndex >= routine.exercises.length - 1) {
+    releaseWakeLock();
     state.screen = "complete";
     render();
     return;
@@ -453,6 +477,9 @@ function startTimer() {
     if (remaining === 0) {
       stopTimer(false);
       updateTimerDisplay();
+      if ('vibrate' in navigator) {
+        navigator.vibrate([300, 100, 300, 100, 300]);
+      }
     }
   }, 250);
 

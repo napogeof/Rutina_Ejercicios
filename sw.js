@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fisio-app-v4';
+const CACHE_NAME = 'fisio-app-v5';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -83,15 +83,41 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch event: serve from cache or network
+// Fetch event: serve using Stale-While-Revalidate for assets, Network-First for navigation
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
+  // For HTML navigation requests, try network first, then cache
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const responseClone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+          }
+          return response;
+        })
+        .catch(() => caches.match('./index.html') || caches.match('./'))
+    );
+    return;
+  }
+
+  // Stale-While-Revalidate for everything else
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      // Cache hit - return response
-      if (response) {
-        return response;
-      }
-      return fetch(event.request);
+    caches.match(event.request).then((cachedResponse) => {
+      // Always fetch in background to update cache
+      const fetchPromise = fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, networkResponse.clone());
+          });
+        }
+        return networkResponse;
+      }).catch(() => { /* ignore offline errors */ });
+
+      // Return cached response immediately if available, otherwise wait for network
+      return cachedResponse || fetchPromise;
     })
   );
 });
