@@ -45,14 +45,24 @@ const routines = [
         image: "assets/exercises/rotacion_torax.webp",
         reps: "10 repeticiones",
         series: "3-5 series",
-        bullets: ["Sigue la mano con la mirada.", "Manten la rodilla fija."],
+        bullets: [
+          "Posición: Acostado de lado, rodillas flexionadas juntas y brazos extendidos.",
+          "Ejecución: Abre el brazo superior hacia atrás, rotando el tronco.",
+          "Foco: Sigue tu mano con la mirada para acompañar el movimiento.",
+          "Clave: Mantén las rodillas pegadas entre sí y al suelo."
+        ],
       },
       {
         name: "Extension toracica",
         image: "assets/exercises/extension_torax.webp",
         reps: "3-5 pasadas",
         series: "1 bloque",
-        bullets: ["Apoya el rodillo bajo el torax.", "No arquees la zona lumbar."],
+        bullets: [
+          "Posición: Acostado boca arriba con rodillo (o toalla) bajo la zona media de la espalda.",
+          "Ejecución: Lleva los brazos hacia atrás intentando tocar el suelo con las manos.",
+          "Clave: El movimiento sale del tórax. NO arquees la zona lumbar.",
+          "Vuelve a la posición inicial lentamente."
+        ],
       },
       {
         name: "Hombro con baston (opcional)",
@@ -80,7 +90,11 @@ const routines = [
         image: "assets/exercises/chin_tuck.webp",
         reps: "10 repeticiones",
         series: "2 series",
-        bullets: ["Haz un si corto.", "Mantiene 5 segundos."],
+        bullets: [
+          "Posición: Acostado boca arriba, mirando directamente al techo.",
+          "Ejecución: Realiza un movimiento corto bajando el mentón hacia la garganta (como asintiendo 'sí').",
+          "Clave: NO levantes la cabeza del suelo. Mantiene la presión 5 segundos."
+        ],
       },
       {
         name: "Flexores con banda",
@@ -94,7 +108,12 @@ const routines = [
         image: "assets/exercises/retraccion.webp",
         reps: "10 repeticiones",
         series: "2 series",
-        bullets: ["Hombros abajo.", "No encoger el cuello."],
+        bullets: [
+          "Posición: Sentado o de pie con la espalda derecha.",
+          "Ejecución: Junta los omóplatos hacia atrás y hacia abajo.",
+          "Clave: Mantén los hombros lejos de las orejas, ¡no encojas el cuello!",
+          "Foco: Siente la contracción en la zona entre los omóplatos."
+        ],
       },
       {
         name: "Movimiento adelante",
@@ -153,14 +172,23 @@ const routines = [
         image: "assets/exercises/cadera_90_90.webp",
         reps: "10 repeticiones",
         series: "3-5 series",
-        bullets: ["Manos apoyadas atras.", "Espalda erguida."],
+        bullets: [
+          "Posición: Sentado, piernas separadas y manos apoyadas atrás para dar soporte.",
+          "Ejecución: Deja caer ambas rodillas hacia un lado, formando ángulos de 90° con tus piernas.",
+          "Clave: Mantén el torso lo más erguido posible, evitando recostarte hacia atrás."
+        ],
       },
       {
         name: "Movilidad tobillo",
         image: "assets/exercises/movilidad_tobillo.webp",
         reps: "10 repeticiones",
         series: "3-5 series",
-        bullets: ["Talon siempre apoyado.", "Lleva la tibia al frente."],
+        bullets: [
+          "Posición: Un pie apoyado firme en el suelo.",
+          "Ejecución: Lleva la rodilla hacia adelante, pasando la punta del pie.",
+          "Clave: El talón NUNCA debe despegarse del suelo.",
+          "Foco: Siente el estiramiento en el tendón de Aquiles y la pantorrilla."
+        ],
       },
       {
         name: "Automasaje gluteo",
@@ -226,7 +254,12 @@ const routines = [
         image: "assets/exercises/puente_gluteos.webp",
         reps: "10 repeticiones",
         series: "2 series",
-        bullets: ["Eleva la cadera.", "No arquees la lumbar."],
+        bullets: [
+          "Posición: Acostado boca arriba, rodillas flexionadas y plantas apoyadas cerca de los glúteos.",
+          "Ejecución: Aprieta los glúteos y eleva la cadera hasta formar una línea recta.",
+          "Clave: La fuerza sale de los glúteos, NO empujes con la espalda baja ni la arquees.",
+          "Baja lentamente controlando el peso."
+        ],
       },
       {
         name: "Equilibrio unipodal",
